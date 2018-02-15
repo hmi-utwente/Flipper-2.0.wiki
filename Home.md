@@ -16,7 +16,7 @@ The following software is required to run Flipper 2.0.
 * Apache Maven
 
 # Installation
-Integrating the library in your own project Flipper is meant to be integrated in your own project. When integrating it into a project, the user needs to take care of the input (filling a datastructure called the 'Information State'), writing the templates, and creating classes that perform the output specified in the templates.
+The library of Flipper is meant to be integrated in your own project. When integrating it into a project, the user needs to take care of the input (filling a datastructure called the 'Information State'), writing the templates, and creating classes that perform the output specified in the templates.
 
 Once you've installed the requirements, we recommend that you clone or download the repository and build it into a `.jar` and append it to your project.
 
