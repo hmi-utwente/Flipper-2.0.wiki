@@ -1,29 +1,29 @@
-#Tutorial
+# Tutorial
 
-##Templates
+## Templates
 Attributes: id [String], name [String], conditional[boolean]
 Fields: preconditions, effects, initeffects
-###Preconditions
+### Preconditions
 Attributes: mode [and(default)|or]
 Fields: condition, method
-####Condition
+#### Condition
 Text: IS-variable
-####Method
+#### Method
 Attributes: name [String], is [IS-String], is_type [JSONString]
 Fields: object, constructors, arguments
-####Effects
+#### Effects
 Assign
 Behaviour
-####Initial Effects
-###Methods
+#### Initial Effects
+### Methods
 Persistence
 Constructors
 Arguments
 Type
 IS
-##Javascript
+## Javascript
 Nashorn ECMAScript 5.1
-##Information State
+## Information State
 Attributes: name
 Text: JSONString of information state, always root is 'is'.
-##Database
+## Database
