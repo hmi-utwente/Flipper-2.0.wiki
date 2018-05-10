@@ -24,7 +24,7 @@ Here we show a dummy template file in its fullest. In the following section we w
     </constructors>
    </object>
    <arguments>
-    <value class="String" is="is.b"/>
+    <value is_type="JSONString" is="is"/>
     <value class="String" constant="agent"/>
    </arguments>
   </method>
@@ -37,7 +37,9 @@ Here we show a dummy template file in its fullest. In the following section we w
    <arguments>
     <value class="Boolean" constant="true"/>
    </arguments> 
-  </method
+  </method>
+  <checktemplates regexpr="x2"></checktemplates>
+  <checktemplates isregexpr="is.c"></checktemplates>
  </effects> 
 </template> 
 ```
