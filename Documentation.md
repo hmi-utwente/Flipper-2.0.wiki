@@ -27,7 +27,7 @@ In a nutshell, a template file could look like this:
 </behaviourtemplates>
 ```
 ## Information State 
-The information state, containing context of your dialogue, user input and other information is described in JSONString format as shown below.
+The information state, containing context of your dialogue, user input and other information is described in JSONString format as shown below. To access it, you always start with `is.*`, where * is the field in the JSONString you want to access.
 
 ``` xml 
 <is name="this">
@@ -118,11 +118,49 @@ Fields: condition, method
 #### Condition
 Tag: `<condition></condition>`
 
-Content: Can be Strings `"hello"` or information state fields `is.this.b`.
+Content: Can be a Javascript evaluation like  `is.this.b === "hello"`, or directly an information state field `is.this.b`, or call to a Javascript function.
 #### Method
-Attributes: name [String], is [IS-String], is_type [JSONString]
-Fields: object, constructors, arguments
-#### Effects
+Methods are used for doing more complex computations in Java that should not or cannot be done within the templates. They can have return types or be void.
+
+Tag: `<method></method>`
+
+Attributes: 
+* `name` (required): Name of the method in String format
+* `is` (optional): the part of the information state you want to adjust with this Java method, only applicable if you have a return type method.
+* `is_type` (optional), if the argument is of type JSONString, this should be set to `is_type="JSONString"`. If it is just a value, you don't use the `is_type` argument.
+
+Fields: object, arguments
+##### Object
+Tag: `<object></object>`
+
+Attributes:
+* `class` (required): The Java class you are using the method from.
+* `persistent` (optional): If you do not want to construct the class every time you call this method, you should add this parameter, which is the name of the Java instance you want to create.
+
+Fields: constructors
+###### Constructors
+Constructor arguments are necessary if you want to create an object with certain parameters.
+
+Tag: `<constructors></constructors>`
+
+Fields: value
+###### Value
+Values are arguments for the given constructor, they can be either parts of the information state, content of a field in the information state or constants.
+Tag: `<value/>`
+
+Attributes:
+* `is` (optional): the part in the information state you want to use for the constructor
+* `is_type` (optional): JSONString if it's not a primitive Java type or String.
+* `class` (required): if it's a primitive Java type or String
+* `constant` (required): if you use a primitive Java type or String
+
+###### Arguments:
+Arguments in the method block to call Java methods with certain parameters.
+Tag: `<arguments></arguments`
+
+Fields: value (same values as for parameters for constructors)
+
+### Effects
 Assign
 Behaviour
 #### Initial Effects
@@ -133,7 +171,4 @@ Arguments
 Type
 IS
 
-## Information State
-Attributes: name
-Text: JSONString of information state, always root is 'is'.
 ## Database
