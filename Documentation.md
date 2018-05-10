@@ -1,4 +1,5 @@
-# Tutorial
+# Documentation
+Here we describe the different parameters you can write in the template files for Flipper and how they work. You can take a look at the [/resources/example](https://github.com/hmi-utwente/Flipper-2.0/tree/master/src/main/resources/example) for the implementation of these parameters.
 
 ## Templates
 Attributes: id [String], name [String], conditional[boolean]
