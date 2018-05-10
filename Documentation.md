@@ -19,6 +19,8 @@ In a nutshell, a template file could look like this:
   ...
  </template>
  ...
+  .
+ ...
  <template id="last">
   ...
  </template>
@@ -41,21 +43,27 @@ The information state, containing context of your dialogue, user input and other
  }
 </is>
 ```
-Tag: `<is></is>`
+Tag: `<is></is>` (required)
 
 Attributes:
 * `name` (required): which particular information state you want to define, for example 'is.behaviour', where the name would be 'behaviour'.
 
 ## Javascript
-In Flipper it is possible to use Javascript. The Nashorn engine is used for evaluating Javascript, which contains all Javascript functionality up to ECMAScript 5.1. You can write your own functions, or you can load Javascript libraries in the resources folder of your Java project.
+In Flipper it is possible to use Javascript. The Nashorn engine is used for evaluating Javascript, which contains all Javascript functionality up to ECMAScript 5.1. You can write your own functions, or you can load Javascript libraries in the resources folder of your Java project (see ...).
 
 ``` xml
  <javascript>
   function f(arg){
-     return arg + arg;
+   return arg + arg;
+  }
+
+  function shiftArray(arg){
+   arg.shift();
+   return arg;
   }
  </javascript>
 ```
+Tag: `<javascript></javascript>` (optional)
 
 ## Templates
 Here we show a dummy template file in its fullest. In the following section we will describe each element in more detail.
@@ -94,7 +102,7 @@ Here we show a dummy template file in its fullest. In the following section we w
 </template> 
 ```
 ### Template
-Tag: `<template></template>`
+Tag: `<template></template>` (required at least one)
 
 Attributes: 
 * `id` (required): the ID of the template in `String` format, is required for each template, but does not need to be unique
@@ -108,7 +116,9 @@ Attributes:
 * `mode` (optional): is default set to `and`, but can be set to `or` for only requiring one of the conditions to be true
 Fields: condition, method
 #### Condition
-Text: IS-variable
+Tag: `<condition></condition>`
+
+Content: Can be Strings `"hello"` or information state fields `is.this.b`.
 #### Method
 Attributes: name [String], is [IS-String], is_type [JSONString]
 Fields: object, constructors, arguments
