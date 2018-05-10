@@ -7,7 +7,41 @@ Tag: `<is></is>`
 
 Attributes:
 * `name` (required): which particular information state you want to define, for example 'is.behaviour', where the name would be 'behaviour'.
-## Template
+
+
+
+## Templates
+Here we show a dummy template file in its fullest. In the following section we will describe each element in more detail.
+
+``` xml 
+<template id="x" name="y" conditional="false">
+ <preconditions> 
+  <condition>is.a</condition>
+  <method name="someMethod" is="is.b" is_type="JSONString">
+   <object persistent="javaObject" class="javaClass">
+    <constructors>
+     <value class="String" is="is.b"/>
+    </constructors>
+   </object>
+   <arguments>
+    <value class="String" is="is.b"/>
+    <value class="String" constant="agent"/>
+   </arguments>
+  </method>
+ </preconditions>
+ <effects>
+  <assign is="is.c">f(is.b)</assign>
+  <method name="someOtherMethod">
+   <object class="staticClass">
+   </object>
+   <arguments>
+    <value class="Boolean" constant="true"/>
+   </arguments> 
+  </method
+ </effects> 
+</template> 
+```
+### Template
 Tag: `<template></template>`
 
 Attributes: 
