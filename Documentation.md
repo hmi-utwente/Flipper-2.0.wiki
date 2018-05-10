@@ -17,20 +17,23 @@ Here we show a dummy template file in its fullest. In the following section we w
 <template id="x" name="y" conditional="false">
  <preconditions> 
   <condition>is.a</condition>
-  <method name="someMethod" is="is.b" is_type="JSONString">
+  <method name="someMethod" is="is.this.b" is_type="JSONString">
    <object persistent="javaObject" class="javaClass">
     <constructors>
-     <value class="String" is="is.b"/>
+     <value class="String" is="is.this.b"/>
     </constructors>
    </object>
    <arguments>
-    <value is_type="JSONString" is="is"/>
+    <value is_type="JSONString" is="is.this"/>
     <value class="String" constant="agent"/>
    </arguments>
   </method>
  </preconditions>
+ <initeffects>
+  <assign is="is.this.init">true</assign>
+ <initeffects>
  <effects>
-  <assign is="is.c">f(is.b)</assign>
+  <assign is="is.this.c">f(is.this.b)</assign>
   <method name="someOtherMethod">
    <object class="staticClass">
    </object>
@@ -39,7 +42,7 @@ Here we show a dummy template file in its fullest. In the following section we w
    </arguments> 
   </method>
   <checktemplates regexpr="x2"></checktemplates>
-  <checktemplates isregexpr="is.c"></checktemplates>
+  <checktemplates isregexpr="is.this.c"></checktemplates>
  </effects> 
 </template> 
 ```
