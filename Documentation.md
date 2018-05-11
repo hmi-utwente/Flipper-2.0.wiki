@@ -162,7 +162,7 @@ Tag: `<arguments></arguments`
 Fields: value (same values as for parameters for `constructor`)
 
 ### Effects
-####Assign
+#### Assign
 Assigns are the way to go to update the information state. You can either assign a constant value, value of another part of the information state or call a Javascript function to edit.
 Tag: `<assign></assign>`
 
@@ -182,3 +182,4 @@ Tag: `<initeffects></initeffects>`
 See `effects` for attributes.
 
 ## Database
+There is support for setting up a PostgreSQL database. More details on this will follow, but an example can be found [here](https://github.com/hmi-utwente/Flipper-2.0/blob/master/src/main/resources/example/PersonDbExample.xml).
