@@ -32,22 +32,24 @@ To set up Flipper in your own project, you have to create a thread with an insta
 
 The class `TemplateController.java` is the main class that will check all the XML dialogue templates and is responsible for checking conditions, effects and behaviours. Mainly you will only modify the XML templates, of which already a couple of examples are included in the `/resources/example` folder of the project. A simple example of such a template would be:
 
-> <behaviourtemplates>
-	<is name="counter">
-		{
-		"value" : 1
-		}
-	</is>
-	<template id="1" name="Template A">
-		<preconditions>
-			<condition> is.counter.value !== 10</condition>
-		</preconditions>
-		<effects>
-			<assign is="is.counter.value"> is.counter.value = is.counter.value + 1 </assign>
-		</effects>
-	</template>
+``` xml
+<behaviourtemplates>
+  <is name="counter">
+  {
+   "value" : 1
+  }
+ </is>
+ 
+ <template id="1" name="Template A">
+  <preconditions>
+   <condition> is.counter.value !== 10</condition>
+  </preconditions>
+  <effects>
+   <assign is="is.counter.value"> is.counter.value = is.counter.value + 1 </assign>
+  </effects>
+ </template>
 </behaviourtemplates>
-
+```
 
 # Related papers that utilize Flipper
 Ter Maat, M., & Heylen, D. (2011, September). Flipper: An information state component for spoken dialogue systems. In International Workshop on Intelligent Virtual Agents (pp. 470-472). Springer, Berlin, Heidelberg.
