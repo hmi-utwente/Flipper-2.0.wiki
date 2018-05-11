@@ -120,7 +120,7 @@ Tag: `<condition></condition>`
 
 Content: Can be a Javascript evaluation like  `is.this.b === "hello"`, or directly an information state field `is.this.b`, or call to a Javascript function.
 #### Method
-Methods are used for doing more complex computations in Java that should not or cannot be done within the templates. They can have return types or be void.
+Methods are used for doing more complex computations in Java that should not or cannot be done within the templates. They must have a return type of Boolean.
 
 Tag: `<method></method>`
 
@@ -139,7 +139,7 @@ Attributes:
 
 Fields: constructors
 ###### Constructors
-Constructor arguments are necessary if you want to create an object with certain parameters.
+Constructor arguments are necessary if you want to create a Java instance with certain parameters. It needs to be called if you want to have a persistent object.
 
 Tag: `<constructors></constructors>`
 
@@ -154,21 +154,31 @@ Attributes:
 * `class` (required): if it's a primitive Java type or String
 * `constant` (required): if you use a primitive Java type or String
 
+
 ###### Arguments:
 Arguments in the method block to call Java methods with certain parameters.
 Tag: `<arguments></arguments`
 
-Fields: value (same values as for parameters for constructors)
+Fields: value (same values as for parameters for `constructor`)
 
 ### Effects
-Assign
+####Assign
+Assigns are the way to go to update the information state. You can either assign a constant value, value of another part of the information state or call a Javascript function to edit.
+Tag: `<assign></assign>`
+
+Attributes:
+* `is` (required): the piece of information state that you want to modify
+
+Content: Can be a primitive type, piece of information state, a call to Javascript.
+
+#### Method
+Like in preconditions, also methods can be used in effects. They work in exactly the same sense, except they can be of any type and are not restricted to Boolean return types.
 Behaviour
 #### Initial Effects
-### Methods
-Persistence
-Constructors
-Arguments
-Type
-IS
+Initial effects are the same as normal effects, only these are executed one single time for the first checking of templates. This is convenient for instantiating the information state or Java classes.
+
+Tag: `<initeffects></initeffects>`
+
+See `effects` for attributes.
 
 ## Database
