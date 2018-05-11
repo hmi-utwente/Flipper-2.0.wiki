@@ -102,6 +102,8 @@ Here we show a dummy template file in its fullest. In the following section we w
 </template> 
 ```
 ### Template
+A template is in essence an 'if-then' block and contains high level information state update rules.
+
 Tag: `<template></template>` (required at least one)
 
 Attributes: 
@@ -110,6 +112,8 @@ Attributes:
 * `conditional` (optional): is by default set to `false`, but can be set to `true` to only call this template whenever the ID is explicitly checked
 Fields: preconditions, effects, initeffects
 ### Preconditions
+Preconditions are the conditions that are checked everytime a `checktemplates()` call is made from the main `FlipperLauncher`.
+
 Tag: `<preconditions></preconditions>`
 
 Attributes: 
@@ -131,6 +135,8 @@ Attributes:
 
 Fields: object, arguments
 ##### Object
+An object is necessary in a method where you want to use Java classes.
+
 Tag: `<object></object>`
 
 Attributes:
@@ -146,6 +152,7 @@ Tag: `<constructors></constructors>`
 Fields: value
 ###### Value
 Values are arguments for the given constructor, they can be either parts of the information state, content of a field in the information state or constants.
+
 Tag: `<value/>`
 
 Attributes:
@@ -157,6 +164,7 @@ Attributes:
 
 ###### Arguments:
 Arguments in the method block to call Java methods with certain parameters.
+
 Tag: `<arguments></arguments`
 
 Fields: value (same values as for parameters for `constructor`)
@@ -164,6 +172,7 @@ Fields: value (same values as for parameters for `constructor`)
 ### Effects
 #### Assign
 Assigns are the way to go to update the information state. You can either assign a constant value, value of another part of the information state or call a Javascript function to edit.
+
 Tag: `<assign></assign>`
 
 Attributes:
