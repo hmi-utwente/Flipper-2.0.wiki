@@ -1,0 +1,1 @@
+- Don't change the information state in the Javascript field. Always use the `<assign></assign>` blocks for information state updates.
