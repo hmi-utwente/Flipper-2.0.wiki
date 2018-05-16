@@ -27,7 +27,7 @@ In a nutshell, a template file could look like this:
 </behaviourtemplates>
 ```
 ## Information State 
-The information state, containing context of your dialogue, user input and other information is described in JSONString format as shown below. To access it, you always start with `is.name.*`, where `name` is the part of the information state in the template file and * is the field in the JSONString you want to access. For example, retrieving the value of `is.this.d.o` would result in "foo". When defining the information state, there should be at least one field present.
+The information state, containing context of your dialogue, user input and other information is described in JSONString format as shown below. To access it, you always start with `is.name.*`, where `name` is the part of the information state in the template file and `*` is the field in the JSONString you want to access. For example, retrieving the value of `is.this.d.o` would result in "foo". When defining the information state, there should be at least one field present.
 
 ``` xml 
 <is name="this">
