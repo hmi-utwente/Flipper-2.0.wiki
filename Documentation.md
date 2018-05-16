@@ -27,7 +27,7 @@ In a nutshell, a template file could look like this:
 </behaviourtemplates>
 ```
 ## Information State 
-The information state, containing context of your dialogue, user input and other information is described in JSONString format as shown below. To access it, you always start with `is.*`, where * is the field in the JSONString you want to access.
+The information state, containing context of your dialogue, user input and other information is described in JSONString format as shown below. To access it, you always start with `is.name.*`, where `name` is the part of the information state in the template file and * is the field in the JSONString you want to access. For example, retrieving the value of `is.this.d.o` would result in "foo". When defining the information state, there should be at least one field present.
 
 ``` xml 
 <is name="this">
@@ -49,7 +49,7 @@ Attributes:
 * `name` (required): which particular information state you want to define, for example 'is.behaviour', where the name would be 'behaviour'.
 
 ## Javascript
-In Flipper it is possible to use Javascript. The Nashorn engine is used for evaluating Javascript, which contains all Javascript functionality up to ECMAScript 5.1. You can write your own functions, or you can load Javascript libraries in the resources folder of your Java project (see ...).
+In Flipper it is possible to use Javascript. The Nashorn engine is used for evaluating Javascript, which contains all Javascript functionality up to ECMAScript 5.1. You can write your own functions, or you can load Javascript libraries in the resources folder of your Java project (see ...). In the example below you have a function for doubling a value and a function that removes the first element of an array.
 
 ``` xml
  <javascript>
