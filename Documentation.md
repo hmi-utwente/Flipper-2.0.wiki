@@ -180,6 +180,11 @@ Attributes:
 
 Content: Can be a primitive type, piece of information state, a call to Javascript.
 
+#### Checktemplates
+Checktemplates is a call for checking templates with a certain name. The basic option is that you call `<checktemplates regexpr="x"></checktemplates>`, which means that after the preconditions of the template that calls the checktemplates are true, a template with name `x` is checked (but not necessarily executed!).
+
+If you would rather check a group of templates or retrieve the name from the information state, regular expressions can be used for that purpose: `<checktemplates isregexpr="is.this.c"></checktemplates>`.
+
 #### Method
 Like in preconditions, also methods can be used in effects. They work in exactly the same sense, except they can be of any type and are not restricted to Boolean return types.
 Behaviour
