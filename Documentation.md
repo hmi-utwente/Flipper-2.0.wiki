@@ -32,10 +32,10 @@ The information state, containing context of your dialogue, user input and other
 ``` xml 
 <is name="this">
  {
-   "a" : "true"
+   "a" : true
    "b" : "foo",
    "c" : "bar",
-   "init" : "false",
+   "init" : false,
    "d" : {
           "o" : "foo",
           "array": [3,5,7],
