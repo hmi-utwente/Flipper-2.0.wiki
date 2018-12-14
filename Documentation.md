@@ -142,6 +142,7 @@ Tag: `<preconditions></preconditions>`
 
 Attributes: 
 * `mode` (optional): is default set to `and`, but can be set to `or` for only requiring one of the conditions to be true
+
 Fields: condition, method
 #### Condition
 Tag: `<condition></condition>`
