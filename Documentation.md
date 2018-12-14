@@ -26,6 +26,9 @@ In a nutshell, a template file could look like this:
  </template>
 </behaviourtemplates>
 ```
+
+***
+
 ## Information State 
 The information state, containing context of your dialogue, user input and other information is described in JSONString format as shown below. To access it, you always start with `is.name.*`, where `name` is the part of the information state in the template file and `*` is the field in the JSONString you want to access. For example, retrieving the value of `is.this.d.o` would result in "foo". When defining the information state, there should be at least one field present.
 
@@ -48,8 +51,13 @@ Tag: `<is></is>` (required)
 Attributes:
 * `name` (required): which particular information state you want to define, for example 'is.behaviour', where the name would be 'behaviour'.
 
+
+***
+
 ## Javascript
 In Flipper it is possible to use Javascript. The Nashorn engine is used for evaluating Javascript, which contains all Javascript functionality up to ECMAScript 5.1. You can write your own functions, or you can load Javascript libraries in the resources folder of your Java project (see ...). In the example below you have a function for doubling a value and a function that removes the first element of an array.
+
+We have an [experimental](https://github.com/hmi-utwente/Flipper-2.0/tree/experimental/src/main/java/hmi/flipper2)version of Flipper running here that uses the GraalJS engine for Javascript evaluation. This will be released once the JDK officially supports GraalJS as the replacement for Nashorn. For now it runs slower than Nashorn (about 1/4th of the speed of Nashorn), but it does support Javascript up until at least ECMAScript 8.
 
 ``` xml
  <javascript>
@@ -64,6 +72,8 @@ In Flipper it is possible to use Javascript. The Nashorn engine is used for eval
  </javascript>
 ```
 Tag: `<javascript></javascript>` (optional)
+
+***
 
 ## Templates
 Here we show a dummy template file in its fullest. In the following section we will describe each element in more detail.
@@ -123,15 +133,42 @@ Fields: condition, method
 Tag: `<condition></condition>`
 
 Content: Can be a Javascript evaluation like  `is.this.b === "hello"`, or directly an information state field `is.this.b`, or call to a Javascript function.
+#### Function
+Methods are used for doing more complex computations that do not require the creation of Java instances. They must have a return type of Boolean.
+
+Tag: `<function></function>`
+
+Attributes: 
+* `name` (required): Name of the function in String format
+* `class` (required): the loaded class with a function that has `name`
+* `id` (optional): Used for debugging and dataflow purposes
+
+Fields: arguments
+##### Arguments
+Arguments in the function block to call Java methods with certain parameters.
+
+Tag: `<arguments></arguments`
+
+Fields: value
+
+###### Value
+Values are arguments for the given constructor, they can be either parts of the information state, content of a field in the information state or constants. They can have three different types of constructions (`class`,`constant`), (`class`,`is`) and (`is_type`,`is`).
+
+Tag: `<value/>`
+
+Attributes:
+* `class` **XOR** `is_type`(required): `class` if it's a primitive Java type or String **XOR** `is_type`, which is for a JSONString.
+* `is` **XOR** `constant` (required): `is` for the part in the information state you want to use **XOR** `constant` if you use a primitive Java type or String
+
 #### Method
-Methods are used for doing more complex computations in Java that should not or cannot be done within the templates. They must have a return type of Boolean.
+Methods are used for doing more complex computations in Java with Java-instances that should not or cannot be done within the templates. They must have a return type of Boolean.
 
 Tag: `<method></method>`
 
 Attributes: 
 * `name` (required): Name of the method in String format
 * `is` (optional): the part of the information state you want to adjust with this Java method, only applicable if you have a return type method.
-* `is_type` (optional), if the argument is of type JSONString, this should be set to `is_type="JSONString"`. If it is just a value, you don't use the `is_type` argument.
+* `is_type` (optional): if the argument is of type JSONString, this should be set to `is_type="JSONString"`. If it is just a value, you don't use the `is_type` argument.
 
 Fields: object, arguments
 ##### Object
@@ -151,23 +188,17 @@ Tag: `<constructors></constructors>`
 
 Fields: value
 ###### Value
-Values are arguments for the given constructor, they can be either parts of the information state, content of a field in the information state or constants.
-
-Tag: `<value/>`
-
-Attributes:
-* `is` (optional): the part in the information state you want to use for the constructor
-* `is_type` (optional): JSONString if it's not a primitive Java type or String.
-* `class` (required): if it's a primitive Java type or String
-* `constant` (required): if you use a primitive Java type or String
-
+Tag: `<value/>` (same values as for parameters for the `arguments` of `function`)
 
 ###### Arguments:
 Arguments in the method block to call Java methods with certain parameters.
 
 Tag: `<arguments></arguments`
 
-Fields: value (same values as for parameters for `constructor`)
+Fields: value 
+
+###### Value
+Tag: `<value/>` (same values as for parameters for the `arguments` of `function`)
 
 ### Effects
 #### Assign
@@ -194,6 +225,8 @@ Initial effects are the same as normal effects, only these are executed one sing
 Tag: `<initeffects></initeffects>`
 
 See `effects` for attributes.
+
+***
 
 ## Database
 There is support for setting up a PostgreSQL database. More details on this will follow, but an example can be found [here](https://github.com/hmi-utwente/Flipper-2.0/blob/master/src/main/resources/example/PersonDbExample.xml).
