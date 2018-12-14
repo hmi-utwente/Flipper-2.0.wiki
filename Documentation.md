@@ -57,7 +57,7 @@ Attributes:
 ## Javascript
 In Flipper it is possible to use Javascript. The Nashorn engine is used for evaluating Javascript, which contains all Javascript functionality up to ECMAScript 5.1. You can write your own functions, or you can load Javascript libraries in the resources folder of your Java project (see ...). In the example below you have a function for doubling a value and a function that removes the first element of an array.
 
-We have an [experimental](https://github.com/hmi-utwente/Flipper-2.0/tree/experimental/src/main/java/hmi/flipper2)version of Flipper running here that uses the GraalJS engine for Javascript evaluation. This will be released once the JDK officially supports GraalJS as the replacement for Nashorn. For now it runs slower than Nashorn (about 1/4th of the speed of Nashorn), but it does support Javascript up until at least ECMAScript 8.
+We have an [experimental](https://github.com/hmi-utwente/Flipper-2.0/tree/experimental/src/main/java/hmi/flipper2) version of Flipper running here that uses the GraalJS engine for Javascript evaluation. This will be released once the JDK officially supports GraalJS as the replacement for Nashorn. For now it runs slower than Nashorn (about 1/4th of the speed of Nashorn), but it does support Javascript up until at least ECMAScript 8.
 
 ``` xml
  <javascript>
@@ -88,6 +88,10 @@ Here we show a dummy template file in its fullest. In the following section we w
      <value class="String" is="is.this.b"/>
     </constructors>
    </object>
+   <function id="functionA" class="javaClass2" name="Function A"> </function>
+   <javascript>
+    <![CDATA[print("Checked functionA")]]>
+   </javascript>
    <arguments>
     <value is_type="JSONString" is="is.this"/>
     <value class="String" constant="agent"/>
@@ -99,6 +103,8 @@ Here we show a dummy template file in its fullest. In the following section we w
  <initeffects>
  <effects>
   <assign is="is.this.c">f(is.this.b)</assign>
+  <javascript>is.this.c+is.this.b
+  </javascript>
   <method name="someOtherMethod">
    <object class="staticClass">
    </object>
@@ -108,6 +114,14 @@ Here we show a dummy template file in its fullest. In the following section we w
   </method>
   <checktemplates regexpr="x2"></checktemplates>
   <checktemplates isregexpr="is.this.c"></checktemplates>
+  <behaviour name="saySomething">
+   <object class="javaClass.Behaviour">
+    <constructors/>
+   </object>
+   <arguments>
+    <value class="Integer" is="is.this.d" is_type="JSONString"/>
+   </arguments>
+  </behaviour>
  </effects> 
 </template> 
 ```
@@ -159,6 +173,9 @@ Tag: `<value/>`
 Attributes:
 * `class` **XOR** `is_type`(required): `class` if it's a primitive Java type or String **XOR** `is_type`, which is for a JSONString.
 * `is` **XOR** `constant` (required): `is` for the part in the information state you want to use **XOR** `constant` if you use a primitive Java type or String
+
+Special Attribute:
+* `system` (optional): you can pass `template_id` as an argument for debugging purposes to know which template is currently active.
 
 #### Method
 Methods are used for doing more complex computations in Java with Java-instances that should not or cannot be done within the templates. They must have a return type of Boolean.
@@ -218,7 +235,10 @@ If you would rather check a group of templates or retrieve the name from the inf
 
 #### Method
 Like in preconditions, also methods can be used in effects. They work in exactly the same sense, except they can be of any type and are not restricted to Boolean return types.
-Behaviour
+
+#### Behaviour
+Designed for methods that steer agent behaviour. It has exactly the same construction as the methods for effects mentioned above.
+
 #### Initial Effects
 Initial effects are the same as normal effects, only these are executed one single time for the first checking of templates. This is convenient for instantiating the information state or Java classes.
 
