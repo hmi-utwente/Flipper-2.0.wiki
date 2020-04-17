@@ -250,4 +250,14 @@ See `effects` for attributes.
 ***
 
 ## Database
-There is support for setting up a PostgreSQL database. More details on this will follow, but an example can be found [here](https://github.com/hmi-utwente/Flipper-2.0/blob/master/src/main/resources/example/PersonDbExample.xml).
+There is support for setting up a PostgreSQL database. You can download PostgreSQL at https://www.postgresql.org/. Follow the instructions to set up a database.
+
+Once you have setup Postgres, you can configure the `flipper.properties` in your [resource folder](https://github.com/hmi-utwente/Flipper-2.0/blob/graaljs-flipper/src/main/resources) to contain the information for connection to the database. Be sure to use a safe password when using a remote server. The database currently has two main purposes:
+
+* Information State Persistence: If Flipper throws an error or the information state is corrupt, it will revert back to the information state stored in the database
+* User Persistence: Store persistent user information in interactions
+
+An example for using a database can be found [here](https://github.com/hmi-utwente/Flipper-2.0/blob/master/src/main/resources/example/PersonDbExample.xml).
+
+## JavaScript engine: Nashorn
+The JDK support for the Nashorn Javascript engine is ending at some point. This is why we created an alternative, experimental version of Flipper using GraalJS. Its performance is about the same, but it uses Javascript up till ECMAScript 2020, instead of the regular Flipper, which is up to ECMAScript 5.1. You can find that one [here](https://github.com/hmi-utwente/Flipper-2.0/tree/graaljs-flipper).
