@@ -12,11 +12,10 @@ Flipper 2.0 is used in the ARIA-VALUSPA project http://www.aria-agent.eu/ as dia
 
 # Requirements
 The following software is required to run Flipper 2.0.
-* Java 1.7 or newer
-* Apache Maven
+* Java 1.8 or newer
 
 # Installation
-The library of Flipper is meant to be integrated in your own project. When integrating it into a project, the user needs to take care of the input (filling a datastructure called the 'Information State'), writing the templates, and creating classes that perform the output specified in the templates.
+The library of Flipper is meant to be integrated in your own project. You can find the options for this in the [ReadMe](https://github.com/hmi-utwente/Flipper-2.0/blob/master/README.md). When integrating it into a project, the user needs to take care of the input (filling a datastructure called the 'Information State'), writing the templates, and creating classes that perform the output specified in the templates.
 
 Once you've installed the requirements, we recommend that you clone or download the repository and build it into a `.jar` and append it to your project.
 
@@ -29,6 +28,8 @@ To set up Flipper in your own project, you have to create a thread with an insta
 * Maximum number of iterations (0 if infinite)
 * FlipperWatcher for real-time editing (still in development)
 * Database settings (PostgresSQL)
+* Analyze the dataflow
+* Visualze the information state
 
 The class `TemplateController.java` is the main class that will check all the XML dialogue templates and is responsible for checking conditions, effects and behaviours. Mainly you will only modify the XML templates, of which already a couple of examples are included in the `/resources/example` folder of the project. A simple example of such a template would be:
 
