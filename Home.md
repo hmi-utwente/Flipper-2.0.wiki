@@ -53,13 +53,13 @@ The class `TemplateController.java` is the main class that will check all the XM
 ```
 
 # Related papers that utilize Flipper
-Cafaro, A., Bruijnes, M., van Waterschoot, J., Pelachaud, C., Theune, M., & Heylen, D. (2017, August). Selecting and Expressing Communicative Functions in a SAIBA-Compliant Agent Framework. In International Conference on Intelligent Virtual Agents (pp. 73-82). Springer, Cham.
+Cafaro, A., Bruijnes, M., van Waterschoot, J., Pelachaud, C., Theune, M., & Heylen, D. (2017, August). [Selecting and Expressing Communicative Functions in a SAIBA-Compliant Agent Framework](https://doi.org/10.1007/978-3-319-67401-8_8). In International Conference on Intelligent Virtual Agents (pp. 73-82). Springer, Cham.
 
-Kolkmeier, J., Bruijnes, M., Reidsma, D., & Heylen, D. (2017, August). An asap realizer-unity3d bridge for virtual and mixed reality applications. In International Conference on Intelligent Virtual Agents (pp. 227-230). Springer, Cham.
+Kolkmeier, J., Bruijnes, M., Reidsma, D., & Heylen, D. (2017, August). [An asap realizer-unity3d bridge for virtual and mixed reality applications](https://doi.org/10.1007/978-3-319-67401-8_26). In International Conference on Intelligent Virtual Agents (pp. 227-230). Springer, Cham.
 
-Vroon, J., Zaga, C., Davison, D., Kolkmeier, J., & Linssen, J. (2017, March). Snoozle--A Robotic Pillow That Helps You Go to Sleep: HRI 2017 Student Design Competition. In Proceedings of the Companion of the 2017 ACM/IEEE International Conference on Human-Robot Interaction (pp. 399-400). ACM.
+Vroon, J., Zaga, C., Davison, D., Kolkmeier, J., & Linssen, J. (2017, March). [Snoozle--A Robotic Pillow That Helps You Go to Sleep: HRI 2017 Student Design Competition](https://doi.org/10.1145/3029798.3034949). In Proceedings of the Companion of the 2017 ACM/IEEE International Conference on Human-Robot Interaction (pp. 399-400). ACM.
 
-Reidsma, D., Charisi, V., Davison, D., Wijnen, F., van der Meij, J., Evers, V., ... & Mazzei, D. (2016, July). The EASEL project: towards educational human-robot symbiotic interaction. In Conference on Biomimetic and Biohybrid Systems (pp. 297-306). Springer, Cham.
+Reidsma, D., Charisi, V., Davison, D., Wijnen, F., van der Meij, J., Evers, V., ... & Mazzei, D. (2016, July). [The EASEL project: towards educational human-robot symbiotic interaction](https://doi.org/10.1007/978-3-319-42417-0_27). In Conference on Biomimetic and Biohybrid Systems (pp. 297-306). Springer, Cham.
 
-Ter Maat, M., & Heylen, D. (2011, September). Flipper: An information state component for spoken dialogue systems. In International Workshop on Intelligent Virtual Agents (pp. 470-472). Springer, Berlin, Heidelberg.
+Ter Maat, M., & Heylen, D. (2011, September). [Flipper: An information state component for spoken dialogue systems](https://doi.org/10.1007/978-3-642-23974-8_67). In International Workshop on Intelligent Virtual Agents (pp. 470-472). Springer, Berlin, Heidelberg.
 
